@@ -1,0 +1,149 @@
+/* Réinitialisation de base */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+  body{
+    height: 100vh;
+    font-family: 'Press Start 2P', Arial, sans-serif;
+    overflow: hidden;
+    position: relative;
+    background-color: #000; /* Plus de photo ici, juste un fond noir par défaut */
+}
+
+/* Le style pour forcer la vidéo à se mettre en fond d'écran */
+.bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    z-index: 1;
+
+    /* AJOUTE CETTE LIGNE POUR LE FLOU */
+    filter: blur(8px); 
+}
+
+/* On ajuste l'overlay pour qu'il se mette par-dessus la vidéo */
+.overlay{
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.2);
+    z-index: 2; /* Juste au-dessus de la vidéo */
+}
+
+/* Le menu passe au premier plan */
+.menu{
+    position: relative;
+    z-index: 3; /* Tout devant pour pouvoir cliquer sur les boutons */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+} 
+}
+
+/* Assombrissement de l'arrière-plan */
+.overlay{
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Menu principal */
+.menu{
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Logo */
+.logo{
+    width: 180px;
+    margin-bottom: 25px;
+    image-rendering: pixelated; /* Garde l'aspect pixel net */
+    filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.5));
+}
+
+/* Titre */
+h1{
+    color: #ffde00; /* Jaune style Pokémon */
+    font-size: 32px; /* Réduit car la police pixel prend beaucoup de place */
+    text-align: center;
+    margin-bottom: 40px;
+    /* Double ombre pour un effet 3D rétro propre */
+    text-shadow: 4px 4px 0px #3b4cca, -2px -2px 0px #000;
+    letter-spacing: 2px;
+}
+
+/* Conteneur des boutons */
+.buttons{
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Style de base des boutons (Style Minecraft) */
+.menu-btn,
+.small-btn{
+    display: block;
+    width: 100%;
+    font-family: 'Press Start 2P', sans-serif;
+    color: #e0e0e0;
+    font-size: 14px;
+    padding: 16px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none; /* Pour le bouton Discord (lien) */
+    
+    /* Effet bordure 3D Minecraft */
+    background: #5c5c5c;
+    border: 4px solid #000;
+    box-shadow: inset 4px 4px 0px #8a8a8a, inset -4px -4px 0px #3a3a3a;
+    
+    transition: all 0.1s ease;
+    user-select: none;
+}
+
+/* Effet survol (Hover) */
+.menu-btn:hover,
+.small-btn:hover{
+    color: #ffffff;
+    background: #6e6e6e;
+    box-shadow: inset 4px 4px 0px #aaaaaa, inset -4px -4px 0px #4a4a4a;
+}
+
+/* Effet clic (Active) */
+.menu-btn:active,
+.small-btn:active{
+    box-shadow: inset -4px -4px 0px #aaaaaa, inset 4px 4px 0px #4a4a4a;
+    padding-top: 18px;
+    padding-bottom: 14px;
+}
+
+/* Petits boutons (Options / Quitter) */
+.bottom-buttons{
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.small-btn{
+    font-size: 11px;
+    padding: 14px;
+}
